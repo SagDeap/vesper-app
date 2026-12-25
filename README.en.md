@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/SagDeap/vesper-app/actions/workflows/tests.yml"><img src="https://github.com/SagDeap/vesper-app/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="https://github.com/SagDeap/vesper-app/releases/latest"><img src="https://img.shields.io/github/v/release/SagDeap/vesper-app" alt="Release"></a>
+  <img src="https://img.shields.io/badge/game%20patch-7.3-brightgreen" alt="Game patch: 7.3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-Windows-0078D6" alt="Platform: Windows">
 </p>
