@@ -92,7 +92,9 @@ class AppUpdateDialog(QDialog):
                             "border-radius: 10px; padding: 8px 10px; }")
         lay.addWidget(notes, 1)
 
-        if self.target is None:
+        if not app_update.UPDATE_SUPPORTED:
+            how = tr("Автообновление пока работает только в Windows. Скачайте новую версию со страницы релиза.")
+        elif self.target is None:
             how = (tr("Обновиться само не получится: папка с программой закрыта на запись. Скачайте новую версию "
                       "со страницы релиза.") if kind == PORTABLE else
                    tr("Вы запустили Vesper из исходников: подтяните изменения из git.") if kind is None else

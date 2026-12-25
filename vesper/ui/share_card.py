@@ -20,6 +20,7 @@ from .theme import (
     ACCENT_2,
     BG,
     BLUE,
+    DISPLAY_FONTS,
     ELEMENT_COLORS,
     FONT_FAMILIES,
     GOLD,
@@ -37,7 +38,6 @@ ART_W = 600  # колонка арта; он растворяется в фон 
 TEXT_X, TEXT_W = 640, 916  # отсюда начинается текст и до правого края с отступом 44
 TOP, BOTTOM = 40, 820  # блок справа стоит по центру между ними, ниже - подпись
 SITE = "vesper-app.ru"
-DISPLAY_FONTS = ["Segoe UI Variable Display", *FONT_FAMILIES]
 
 NAME_PX, NAME_MIN_PX = 56, 40
 ROW_H, ICON = 62, 50  # строка материала и её иконка, пока строк немного

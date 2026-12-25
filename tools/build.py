@@ -1,10 +1,14 @@
-"""Сборка релиза: dist/Vesper.exe, переносная копия и установщик.
+"""Сборка релиза.
 
+Windows: dist/Vesper.exe, переносная копия и установщик.
     python tools/build.py                   # помощник захвата, .exe и установщик (если найден Inno Setup)
     python tools/build.py --no-installer
     python tools/build.py --capture-only    # только помощник capture/ (vesper-capture.exe)
 
-Нужны pyinstaller (requirements-dev.txt) и для установщика - Inno Setup 7 (https://jrsoftware.org).
+macOS: dist/Vesper.app (и архив Vesper-<версия>-macos.zip). Linux: dist/Vesper.
+    python tools/build.py
+
+Нужны pyinstaller (requirements-dev.txt) и для установщика Windows - Inno Setup 7 (https://jrsoftware.org).
 Для импорта из игры нужен Rust (https://rustup.rs) с MSVC Build Tools: если cargo не найден,
 Vesper соберётся без помощника, и в окне импорта останется только загрузка файла GOOD.
 """
@@ -39,6 +43,8 @@ def find_iscc() -> str | None:
 
 CAPTURE_DIR = ROOT / "capture"
 HELPER = CAPTURE_DIR / "target" / "release" / "vesper-capture.exe"
+WINDOWS = sys.platform == "win32"
+MACOS = sys.platform == "darwin"
 
 
 def find_cargo() -> str | None:
@@ -48,8 +54,20 @@ def find_cargo() -> str | None:
     return str(path) if path.exists() else None
 
 
+def ensure_icon() -> None:
+    """На macOS и Linux значок для сборки лежит в assets; если его нет, рисуем из логотипа."""
+    name = "icon.icns" if MACOS else "icon.png"
+    if not WINDOWS and not (ROOT / "assets" / name).exists():
+        subprocess.run([sys.executable, str(ROOT / "tools" / "make_icon.py")], check=True)
+
+
 def build_capture(required: bool) -> bool:
     """Собирает capture/. Готовый exe Vesper.spec кладёт внутрь Vesper.exe, а установщик - рядом с ним."""
+    if not WINDOWS:
+        if required:
+            raise SystemExit("Помощник захвата собирается только в Windows (PktMon и UAC).")
+        print("помощник захвата и импорт из игры доступны только в Windows")
+        return False
     cargo = find_cargo()
     if cargo is None:
         if required:
@@ -72,8 +90,20 @@ def main() -> int:
     if args.capture_only:
         return 0
 
+    ensure_icon()
     subprocess.run([sys.executable, "-m", "PyInstaller", "Vesper.spec", "--noconfirm", "--clean"],
                    cwd=ROOT, check=True)
+    if MACOS:
+        app = ROOT / "dist" / "Vesper.app"
+        archive = shutil.make_archive(str(ROOT / "dist" / f"Vesper-{__version__}-macos"), "zip",
+                                      root_dir=ROOT / "dist", base_dir="Vesper.app")
+        print(f"Готово: {app}\nАрхив: {archive}")
+        return 0
+    if not WINDOWS:
+        exe = ROOT / "dist" / "Vesper"
+        print(f"Готово: {exe}")
+        return 0
+
     exe = ROOT / "dist" / "Vesper.exe"
     portable = ROOT / "dist" / f"Vesper-{__version__}-portable.exe"
     shutil.copy2(exe, portable)

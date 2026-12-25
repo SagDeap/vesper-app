@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from PySide6.QtCore import QMargins, QSize, QStandardPaths, Qt, QTimer, Signal
@@ -41,7 +42,9 @@ class ShareDialog(QDialog):
         lay.setContentsMargins(24, 22, 24, 20)
         lay.setSpacing(12)
         lay.addWidget(label(tr("Поделиться"), "h1"))
-        lay.addWidget(label(tr("Картинку можно вставить в Discord или Telegram через Ctrl+V."), "muted", wrap=True))
+        keys = "Cmd+V" if sys.platform == "darwin" else "Ctrl+V"
+        lay.addWidget(label(tr("Картинку можно вставить в Discord или Telegram через {keys}.", keys=keys),
+                            "muted", wrap=True))
         self.preview = QLabel(tr("Готовлю картинку…"))
         self.preview.setFixedSize(PREVIEW.grownBy(QMargins(1, 1, 1, 1)))  # рамка видна, где кончается картинка
         self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)

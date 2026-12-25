@@ -6,7 +6,7 @@ from PySide6.QtCore import QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import QDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QStackedWidget, QVBoxLayout, QWidget
 
-from .. import i18n
+from .. import capture, i18n
 from ..gamedata import GameData
 from ..i18n import N_, tr
 from .icons import IconStore, logo_pixmap, svg_pixmap
@@ -319,10 +319,14 @@ class OnboardingDialog(QDialog):
         lay.addWidget(label(tr("Любой из этих шагов можно сделать и позже."), "muted", wrap=True))
         lay.addSpacing(4)
 
-        import_text = tr("Нажмите «Начать», подтвердите права администратора и войдите в игру. Vesper сам заберёт "
-                         "материалы, персонажей, оружие и мору. Ставить ничего не нужно, всё уже встроено.")
+        supported = capture.supported()
+        import_text = (tr("Нажмите «Начать», подтвердите права администратора и войдите в игру. Vesper сам заберёт "
+                          "материалы, персонажей, оружие и мору. Ставить ничего не нужно, всё уже встроено.")
+                       if supported else
+                       tr("В macOS и Linux встроенного захвата пока нет: загрузите файл GOOD, который делают "
+                          "Irminsul или Inventory Kamera. Всё остальное Vesper сделает сам."))
         choices = (
-            ("download", tr("Забрать склад из игры"), import_text, tr("Рекомендуется"), IMPORT),
+            ("download", tr("Забрать склад из игры"), import_text, tr("Рекомендуется") if supported else "", IMPORT),
             ("user", tr("Добавить первого персонажа"), tr("Выберите, кого качаем, а склад заполните потом."), "", ADD),
             ("sparkle", tr("Осмотреться самому"), tr("Это окно можно открыть снова: «Ещё» → «Как пользоваться»."),
              "", LOOK),

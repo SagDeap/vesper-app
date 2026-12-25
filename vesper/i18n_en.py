@@ -270,8 +270,8 @@ EN_TEXTS: dict[str, str] = {
     "Цель уже достигнута": "Goal already reached",
     "Поделиться": "Share",
     "Поделиться картинкой": "Share as image",
-    "Картинку можно вставить в Discord или Telegram через Ctrl+V.":
-        "Paste the image into Discord or Telegram with Ctrl+V.",
+    "Картинку можно вставить в Discord или Telegram через {keys}.":
+        "Paste the image into Discord or Telegram with {keys}.",
     "Готовлю картинку…": "Preparing the image…",
     "Скопировать": "Copy",
     "Скопировано": "Copied",
@@ -542,6 +542,8 @@ EN_TEXTS: dict[str, str] = {
     "Обновиться само не получится: папка с программой закрыта на запись. Скачайте новую версию "
     "со страницы релиза.":
         "Vesper can't update itself: its folder is read-only. Download the new version from the release page.",
+    "Автообновление пока работает только в Windows. Скачайте новую версию со страницы релиза.":
+        "Auto-update works only in Windows for now. Download the new version from the release page.",
     "Вы запустили Vesper из исходников: подтяните изменения из git.":
         "You're running Vesper from source: pull the changes from git.",
     "Скачайте новую версию со страницы релиза.": "Download the new version from the release page.",
@@ -658,6 +660,10 @@ EN_TEXTS: dict[str, str] = {
     "материалы, персонажей, оружие и мору. Ставить ничего не нужно, всё уже встроено.":
         "Click \"Start\", confirm administrator rights and log in to the game. Vesper will pick up "
         "your materials, characters, weapons and Mora. Nothing to install, it's all built in.",
+    "В macOS и Linux встроенного захвата пока нет: загрузите файл GOOD, который делают "
+    "Irminsul или Inventory Kamera. Всё остальное Vesper сделает сам.":
+        "There is no built-in capture on macOS and Linux yet: load a GOOD file made by Irminsul "
+        "or Inventory Kamera. Vesper will do everything else itself.",
     "Забрать склад из игры": "Get inventory from the game",
     "Рекомендуется": "Recommended",
     "Добавить первого персонажа": "Add your first character",
@@ -675,6 +681,10 @@ EN_TEXTS: dict[str, str] = {
         "will ask for them when Vesper starts.",
     "Помощник захвата не найден. Он входит в сборку Vesper для Windows.":
         "The capture helper wasn't found. It comes with the Windows build of Vesper.",
+    "Автоимпорт из игры работает только в Windows: там помощник слушает сеть игры. "
+    "В macOS и Linux загрузите склад файлом GOOD.":
+        "Auto-import from the game works only in Windows: there the helper listens to game traffic. "
+        "On macOS and Linux, load your inventory from a GOOD file.",
     "запускаю захват…": "starting the capture…",
     "запрашиваю права…": "requesting admin rights…",
     "ждёт входа в мир": "waiting for login",
@@ -759,6 +769,11 @@ EN_TEXTS: dict[str, str] = {
         "The capture helper wasn't found. It comes with the Windows build of Vesper; if you run the program "
         "from source, build it with <b>python tools/build.py --capture-only</b> (requires Rust). "
         "Meanwhile you can load a GOOD file below.",
+    "Встроенный захват из игры работает только в Windows: там помощник слушает пакеты через "
+    "PktMon. В macOS и Linux загрузите файл GOOD ниже: его можно сделать в Irminsul "
+    "или Inventory Kamera.":
+        "Built-in capture works only in Windows: there the helper listens to packets through PktMon. "
+        "On macOS and Linux, load a GOOD file below: Irminsul or Inventory Kamera can make one.",
     "Нажмите «Начать» и разрешите доступ в окне Windows: слушать сеть можно только с правами "
     "администратора. Потом запустите игру и войдите в мир, остальное Vesper сделает сам.":
         "Click \"Start\" and allow access in the Windows prompt: listening to the network requires "

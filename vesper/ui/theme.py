@@ -48,7 +48,15 @@ RARITY_BG = {
     5: ("#8d5a2b", "#d29f46"),
 }
 
-FONT_FAMILIES = ["Segoe UI Variable Text", "Segoe UI", "Inter", "Arial"]
+if sys.platform == "darwin":
+    FONT_FAMILIES = [".AppleSystemUIFont", "Helvetica Neue", "Arial"]
+    DISPLAY_FONTS = list(FONT_FAMILIES)
+elif sys.platform == "win32":
+    FONT_FAMILIES = ["Segoe UI Variable Text", "Segoe UI", "Inter", "Arial"]
+    DISPLAY_FONTS = ["Segoe UI Variable Display", *FONT_FAMILIES]
+else:
+    FONT_FAMILIES = ["Inter", "Noto Sans", "DejaVu Sans", "Liberation Sans", "Arial"]
+    DISPLAY_FONTS = [*FONT_FAMILIES]
 
 
 def rgba(color: str, alpha: float) -> str:

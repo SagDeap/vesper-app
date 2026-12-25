@@ -49,6 +49,24 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
+### Экспериментальный запуск на macOS и Linux
+
+> Это эксперимент. Всё может сломаться, поменяться или исчезнуть: никакой стабильности не обещаем.
+
+Основное приложение (план, склад, распределение, «Сегодня», «События», карточка «Поделиться», файлы GOOD)
+работает на macOS и Linux из исходников:
+
+```bash
+python -m pip install -r requirements.txt
+python main.py
+```
+
+На macOS и Linux хватает `PySide6-Essentials` вместо полного `PySide6` (без WebEngine, ставится быстрее).
+Собрать `.app` для macOS или исполняемый файл для Linux можно командой `python tools/build.py`
+(нужен PyInstaller из `requirements-dev.txt`). Встроенный захват из игры и автоимпорт пока работают только
+в Windows (PktMon + UAC). На macOS и Linux склад загружается файлом GOOD, а обновление пока идёт через
+страницу релиза.
+
 </details>
 
 ## Как пользоваться

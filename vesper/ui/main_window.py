@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -89,8 +90,10 @@ class MainWindow(QMainWindow):
         self._save_timer = QTimer(self, singleShot=True, interval=700)
         self._save_timer.timeout.connect(self.save)
 
+        mod = "Meta" if sys.platform == "darwin" else "Ctrl"
+        self._mod_label = "Cmd" if sys.platform == "darwin" else "Ctrl"
         for i in range(len(NAV)):
-            QShortcut(QKeySequence(f"Ctrl+{i + 1}"), self, lambda i=i: self._go(i))
+            QShortcut(QKeySequence(f"{mod}+{i + 1}"), self, lambda i=i: self._go(i))
         self.stack: QStackedWidget | None = None
         self._build_ui()
 
@@ -142,7 +145,7 @@ class MainWindow(QMainWindow):
             b = button(f"  {tr(text)}", "nav", svg_icon(icon, MUTED, 18))
             b.setIconSize(QSize(18, 18))
             b.setCheckable(True)
-            b.setToolTip(f"Ctrl+{i + 1}")
+            b.setToolTip(f"{self._mod_label}+{i + 1}")
             self.nav.addButton(b, i)
             lay.addWidget(b)
         self.nav.button(0).setChecked(True)
@@ -155,7 +158,8 @@ class MainWindow(QMainWindow):
         self.allow_craft.toggled.connect(self._on_craft_toggled)
         lay.addWidget(self.allow_craft)
         lay.addSpacing(8)
-        self.auto_panel = AutoImportPanel(self.state.auto_import, self.auto_import.helper is not None)
+        self.auto_panel = AutoImportPanel(self.state.auto_import, self.auto_import.helper is not None,
+                                         capture.supported())
         self.auto_panel.toggled.connect(self._on_auto_import_toggled)
         self.auto_panel.retry.connect(self._start_auto_import)
         lay.addWidget(self.auto_panel)

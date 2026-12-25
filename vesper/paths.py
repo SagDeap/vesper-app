@@ -1,9 +1,10 @@
 """Где программа хранит файлы.
 
-Из исходников всё лежит в папке проекта. Собранный .exe (PyInstaller, один файл) распаковывает код
+Из исходников всё лежит в папке проекта. Собранный файл (PyInstaller, один файл) распаковывает код
 во временную папку, поэтому всё изменяемое - план, кеш иконок, обновлённая база - хранится рядом
-с .exe (переносной режим), а если туда писать нельзя (например, Program Files) - в %APPDATA%\\Vesper.
-Вшитая в .exe база используется, пока её не обновили.
+с ним (переносной режим), а если туда писать нельзя (например, Program Files) - в папке данных
+пользователя: %APPDATA%\\Vesper в Windows, Application Support в macOS, XDG_DATA_HOME в Linux.
+Вшитая в сборку база используется, пока её не обновили.
 """
 
 from __future__ import annotations
@@ -29,10 +30,23 @@ def _writable(path: Path) -> bool:
         return False
 
 
+def _fallback_dir(platform: str, env: dict[str, str], home: Path) -> Path:
+    """Папка данных, если рядом с программой писать нельзя."""
+    if platform == "darwin":
+        return home / "Library" / "Application Support" / "Vesper"
+    if platform == "win32":
+        return Path(env.get("APPDATA") or home) / "Vesper"
+    return Path(env.get("XDG_DATA_HOME") or home / ".local" / "share") / "vesper"
+
+
 def _app_dir() -> Path:
-    if not FROZEN or _writable(INSTALL_DIR):
+    if not FROZEN:
         return INSTALL_DIR
-    return Path(os.environ.get("APPDATA") or Path.home()) / "Vesper"
+    # Внутрь .app на macOS не пишем: бандл могут сделать доступным только для чтения, а при переустановке
+    # он заменяется целиком.
+    if sys.platform != "darwin" and _writable(INSTALL_DIR):
+        return INSTALL_DIR
+    return _fallback_dir(sys.platform, dict(os.environ), Path.home())
 
 
 APP_DIR = _app_dir()

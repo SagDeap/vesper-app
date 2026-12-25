@@ -49,6 +49,23 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
+### Experimental run on macOS and Linux
+
+> This is experimental. Anything may break, change or disappear: no stability is promised.
+
+The main app (plan, inventory, allocation, Today, Events, Share card, GOOD files) runs on macOS and Linux
+from source:
+
+```bash
+python -m pip install -r requirements.txt
+python main.py
+```
+
+On macOS and Linux, `PySide6-Essentials` is enough instead of the full `PySide6` (no WebEngine, installs faster).
+To build a macOS `.app` or a Linux executable, run `python tools/build.py` (needs PyInstaller from
+`requirements-dev.txt`). Built-in game capture and auto-import still work in Windows only (PktMon + UAC).
+On macOS and Linux, load your inventory from a GOOD file, and download updates from the release page.
+
 </details>
 
 ## How to use it

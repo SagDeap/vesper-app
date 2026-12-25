@@ -25,6 +25,8 @@ from .i18n import tr
 from .paths import APP_DIR, FROZEN, INSTALL_DIR
 
 REPO = "SagDeap/vesper-app"
+# Самообновление пока есть только в Windows: в релизах GitHub лежат .exe установщика и portable.
+UPDATE_SUPPORTED = sys.platform == "win32"
 # VESPER_UPDATE_URL - подменить адрес для проверки на своём сервере
 DEFAULT_URL = f"https://api.github.com/repos/{REPO}/releases/latest"
 LATEST_URL = os.environ.get("VESPER_UPDATE_URL") or DEFAULT_URL
@@ -52,7 +54,7 @@ def is_newer(tag: str, current: str = __version__) -> bool:
 
 def install_kind() -> str | None:
     """Как запущен Vesper: из установщика, переносной exe или из исходников (None)."""
-    if not FROZEN:
+    if not FROZEN or not UPDATE_SUPPORTED:
         return None
     return INSTALLER if (INSTALL_DIR / "unins000.exe").exists() else PORTABLE
 

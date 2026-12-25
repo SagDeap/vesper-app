@@ -206,11 +206,18 @@ class ImportDialog(QDialog):
         self._set_steps([])
         if self.helper is None:
             self.cap_title.setText(tr("Забрать данные из игры"))
-            self.cap_text.setText(tr(
-                "Помощник захвата не найден. Он входит в сборку Vesper для Windows; если вы запускаете программу "
-                "из исходников, соберите его командой <b>python tools/build.py --capture-only</b> "
-                "(нужен Rust). А пока можно загрузить файл GOOD ниже."
-            ))
+            if not capture.supported():
+                self.cap_text.setText(tr(
+                    "Встроенный захват из игры работает только в Windows: там помощник слушает пакеты через "
+                    "PktMon. В macOS и Linux загрузите файл GOOD ниже: его можно сделать в Irminsul "
+                    "или Inventory Kamera."
+                ))
+            else:
+                self.cap_text.setText(tr(
+                    "Помощник захвата не найден. Он входит в сборку Vesper для Windows; если вы запускаете программу "
+                    "из исходников, соберите его командой <b>python tools/build.py --capture-only</b> "
+                    "(нужен Rust). А пока можно загрузить файл GOOD ниже."
+                ))
             self.start_btn.setVisible(False)
             self.rsc.setVisible(False)
             self.rsc_note.setVisible(False)

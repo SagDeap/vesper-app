@@ -121,7 +121,11 @@ class KindTest(unittest.TestCase):
         folder = Path(tempfile.mkdtemp())
         with mock.patch.object(app_update, "FROZEN", False):
             self.assertIsNone(app_update.install_kind())
-        with mock.patch.object(app_update, "FROZEN", True), mock.patch.object(app_update, "INSTALL_DIR", folder):
+        with mock.patch.object(app_update, "FROZEN", True), mock.patch.object(app_update, "UPDATE_SUPPORTED", False), \
+                mock.patch.object(app_update, "INSTALL_DIR", folder):
+            self.assertIsNone(app_update.install_kind())  # самообновление только в Windows
+        with mock.patch.object(app_update, "FROZEN", True), mock.patch.object(app_update, "UPDATE_SUPPORTED", True), \
+                mock.patch.object(app_update, "INSTALL_DIR", folder):
             self.assertEqual(app_update.install_kind(), PORTABLE)
             (folder / "unins000.exe").write_bytes(b"x")
             self.assertEqual(app_update.install_kind(), INSTALLER)

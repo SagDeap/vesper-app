@@ -277,4 +277,9 @@ def explain(code: int, run: CaptureRun | None = None) -> Failure | None:
 
 
 def helper_available() -> bool:
-    return sys.platform == "win32" and find_helper() is not None
+    return supported() and find_helper() is not None
+
+
+def supported() -> bool:
+    """Помощник захвата работает только в Windows: там есть PktMon и UAC."""
+    return sys.platform == "win32"

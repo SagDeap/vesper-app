@@ -21,7 +21,7 @@ class AutoImportPanel(QWidget):
     toggled = Signal(bool)
     retry = Signal()
 
-    def __init__(self, checked: bool, available: bool):
+    def __init__(self, checked: bool, available: bool, supported: bool = True):
         super().__init__()
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
@@ -29,12 +29,16 @@ class AutoImportPanel(QWidget):
         self.toggle = Toggle(tr("Автоимпорт из игры"))
         self.toggle.setChecked(checked and available)
         self.toggle.setEnabled(available)
-        self.toggle.setToolTip(
-            tr("Пока Vesper открыт, склад, уровни и таланты сами обновляются при каждом входе в мир, "
-               "как после ручного импорта. Помощнику захвата нужны права администратора: Windows спросит "
-               "их при запуске Vesper.") if available else
-            tr("Помощник захвата не найден. Он входит в сборку Vesper для Windows.")
-        )
+        if not supported:
+            tip = tr("Автоимпорт из игры работает только в Windows: там помощник слушает сеть игры. "
+                     "В macOS и Linux загрузите склад файлом GOOD.")
+        elif available:
+            tip = tr("Пока Vesper открыт, склад, уровни и таланты сами обновляются при каждом входе в мир, "
+                     "как после ручного импорта. Помощнику захвата нужны права администратора: Windows спросит "
+                     "их при запуске Vesper.")
+        else:
+            tip = tr("Помощник захвата не найден. Он входит в сборку Vesper для Windows.")
+        self.toggle.setToolTip(tip)
         self.toggle.toggled.connect(self.toggled)
         lay.addWidget(self.toggle)
         self.status = label("", "faint", wrap=True)
